@@ -1,0 +1,25 @@
+// Prisma schema for the Digital Legacy & Memory Platform.
+//
+// This file describes your database tables (called "models" in Prisma).
+// For now we only have a minimal User model to verify the setup works.
+// We will add the full schema (memories, albums, journal, etc.) in later stages.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Minimal User model — just enough to verify Prisma connects correctly.
+// We will expand this with more fields in the authentication stage.
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
